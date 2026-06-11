@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="AnimaMind — Asistente psicológico inteligente con IA. Tests psicométricos, artículos CBT y orientación emocional profesional.">
+  <meta name="keywords"
+    content="psicología, chatbot, CBT, tests psicológicos, inteligencia emocional, ansiedad, estrés">
+  <meta name="author" content="AnimaMind">
+  <meta property="og:title" content="AnimaMind — Tu Asistente Psicológico Inteligente">
+  <meta property="og:description" content="Orientación emocional, tests psicométricos y artículos CBT con IA avanzada.">
+  <title>AnimaMind — Tu Asistente Psicológico Inteligente</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/tests.css">
+
+  <!-- Favicon inline -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+
+<body>
+
+  <!-- Overlay para mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-layout">
+
+    <!-- ====================================================
+       SIDEBAR
+       ==================================================== -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Logo -->
+      <div class="sidebar-logo">
+        <div class="logo-icon">🧠</div>
+        <div class="logo-text">
+          <span class="logo-name">AnimaMind</span>
+          <span class="logo-tagline">Asistente Psicológico IA</span>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Principal</div>
+
+        <button class="nav-item active" data-page="home" id="nav-home">
+          <span class="nav-icon">🏠</span>
+          <span>Inicio</span>
+        </button>
+
+        <button class="nav-item" data-page="chat" id="nav-chat">
+          <span class="nav-icon">💬</span>
+          <span>Chat Psicológico</span>
+          <span class="nav-badge">IA</span>
+        </button>
+
+        <div class="nav-section-title">Herramientas</div>
+
+        <button class="nav-item" data-page="tests" id="nav-tests">
+          <span class="nav-icon">📋</span>
+          <span>Tests Psicológicos</span>
+        </button>
+
+        <div class="nav-section-title">Personal</div>
+
+        <button class="nav-item" data-page="profile" id="nav-profile">
+          <span class="nav-icon">👤</span>
+          <span>Mi Perfil</span>
+        </button>
+      </nav>
+
+      <!-- Footer del sidebar -->
+      <div class="sidebar-footer">
+        <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Cambiar tema">
+          <div class="theme-toggle-label">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Modo Oscuro</span>
+          </div>
+          <div class="toggle-switch on" id="toggleSwitch">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================
+       CONTENIDO PRINCIPAL
+       ==================================================== -->
+    <main class="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:var(--space-3);">
+          <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+          </button>
+          <h1 class="topbar-title" id="topbarTitle">
+            <span>🏠</span> Inicio
+          </h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-status" id="aiStatus">
+            <div class="status-dot"></div>
+            <span>IA Conectada</span>
+          </div>
+          <div class="emotion-indicator" id="emotionIndicator" style="display:none;">
+            <span id="emotionIcon">🧠</span>
+            <span id="emotionText">Detectando...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====================================================
+         PÁGINA: INICIO
+         ==================================================== -->
+      <section class="page active" id="page-home">
+        <div style="max-width:960px; margin:0 auto; width:100%;">
+
+          <!-- Hero -->
+          <div class="glass-card"
+            style="padding: var(--space-12) var(--space-8); text-align:center; margin-bottom:var(--space-8); background: linear-gradient(135deg, rgba(102,126,234,0.12) 0%, rgba(118,75,162,0.12) 100%);">
+            <div
+              style="font-size:5rem; margin-bottom:var(--space-4); animation: float 3s ease-in-out infinite; display:inline-block;">
+              🧠</div>
+            <h2 style="font-size:var(--font-size-4xl); font-weight:800; margin-bottom:var(--space-4);">
+              Tu <span class="text-gradient">Bienestar Mental</span><br>en buenas manos
+            </h2>
+            <p
+              style="font-size:var(--font-size-lg); color:var(--text-secondary); max-width:560px; margin:0 auto var(--space-8);">
+              AnimaMind es tu asistente psicológico inteligente. Conversations empáticas, tests validados y artículos
+              CBT — todo en un lugar.
+            </p>
+            <div style="display:flex; gap:var(--space-3); justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="startChatBtn"
+                style="font-size:var(--font-size-base); padding:var(--space-4) var(--space-8);">
+                💬 Comenzar Conversación
+              </button>
+              <button class="btn btn-secondary" data-page="tests" id="exploreTestsBtn">
+                📋 Explorar Tests
+              </button>
+            </div>
+          </div>
+
+          <!-- Features grid -->
+          <div
+            style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:var(--space-5); margin-bottom:var(--space-8);">
+
+            <div class="glass-card" style="padding:var(--space-6); cursor:pointer;" data-page="chat" id="feature-chat">
+              <div style="font-size:2.5rem; margin-bottom:var(--space-4);">💬</div>
+              <h3 style="font-size:var(--font-size-lg); font-weight:700; margin-bottom:var(--space-2);">Chat Inteligente
+              </h3>
+              <p style="font-size:var(--font-size-sm); color:var(--text-secondary); line-height:1.6;">
+                Conversa con nuestra IA especializada en psicología. Respuestas empáticas y basadas en TCC.
+              </p>
+              <div style="margin-top:var(--space-4);">
+                <span class="badge badge-purple">DeepSeek AI</span>
+              </div>
+            </div>
+
+            <div class="glass-card" style="padding:var(--space-6); cursor:pointer;" data-page="tests"
+              id="feature-tests">
+              <div style="font-size:2.5rem; margin-bottom:var(--space-4);">📋</div>
+              <h3 style="font-size:var(--font-size-lg); font-weight:700; margin-bottom:var(--space-2);">11 Tests
+                Psicológicos</h3>
+              <p style="font-size:var(--font-size-sm); color:var(--text-secondary); line-height:1.6;">
+                Tests validados de personalidad, ansiedad, relaciones, TDAH y mucho más.
+              </p>
+              <div style="margin-top:var(--space-4);">
+                <span class="badge badge-teal">Gratis</span>
+                <span class="badge badge-blue" style="margin-left:var(--space-2);">9 Categorías</span>
+              </div>
+            </div>
+
+
+
+            <div class="glass-card" style="padding:var(--space-6); cursor:pointer;" data-page="profile"
+              id="feature-profile">
+              <div style="font-size:2.5rem; margin-bottom:var(--space-4);">📊</div>
+              <h3 style="font-size:var(--font-size-lg); font-weight:700; margin-bottom:var(--space-2);">Tu Perfil
+                Emocional</h3>
+              <p style="font-size:var(--font-size-sm); color:var(--text-secondary); line-height:1.6;">
+                Visualiza tus emociones recientes, historial de conversaciones y estadísticas.
+              </p>
+              <div style="margin-top:var(--space-4);">
+                <span class="badge badge-orange">Personalizado</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Disclaimer -->
+          <div
+            style="background:rgba(249,115,22,0.08); border:1px solid rgba(249,115,22,0.2); border-radius:var(--radius-lg); padding:var(--space-5); display:flex; gap:var(--space-3); align-items:flex-start;">
+            <span style="font-size:1.5rem; flex-shrink:0;">⚠️</span>
+            <div>
+              <p style="font-size:var(--font-size-sm); font-weight:600; color:#fb923c; margin-bottom:var(--space-1);">
+                Aviso Importante</p>
+              <p style="font-size:var(--font-size-xs); color:var(--text-secondary); line-height:1.6;">
+                AnimaMind es una herramienta de apoyo emocional y no sustituye la atención de un profesional de salud
+                mental. Si estás atravesando una crisis severa, contacta a un psicólogo o médico. En caso de emergencia,
+                llama a los servicios de salud de tu país.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================
+         PÁGINA: CHAT
+         ==================================================== -->
+      <section class="page" id="page-chat" style="padding:0; overflow:hidden;">
+        <div class="chat-container">
+
+          <!-- Área de mensajes -->
+          <div class="messages-area" id="messagesArea">
+
+            <!-- Bienvenida inicial -->
+            <div class="welcome-chat" id="welcomeChat">
+              <div class="welcome-avatar">🧠</div>
+              <h2 class="welcome-title">Hola, soy AnimaMind</h2>
+              <p class="welcome-subtitle">
+                Tu asistente psicológico inteligente. Puedes contarme cómo te sientes, hacer preguntas sobre psicología
+                o explorar técnicas de bienestar mental.
+              </p>
+              <div class="quick-suggestions">
+                <button class="suggestion-chip" data-msg="Me siento ansioso últimamente">😰 Tengo ansiedad</button>
+                <button class="suggestion-chip" data-msg="Estoy muy estresado con el trabajo">😤 Manejo del
+                  estrés</button>
+                <button class="suggestion-chip" data-msg="Quiero mejorar mi autoestima">💪 Autoestima</button>
+                <button class="suggestion-chip" data-msg="Tengo problemas en mi relación de pareja">💞
+                  Relaciones</button>
+                <button class="suggestion-chip" data-msg="¿Cómo puedo conocer mejor mi personalidad?">🧩 Mi
+                  personalidad</button>
+                <button class="suggestion-chip" data-msg="¿Qué técnicas de TCC me recomiendas?">🧠 Técnicas TCC</button>
+              </div>
+            </div>
+
+            <!-- Indicador de escritura — DENTRO de messagesArea para que insertBefore funcione -->
+            <div class="typing-indicator" id="typingIndicator">
+              <div class="message-avatar">🧠</div>
+              <div class="typing-bubble">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Input area -->
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <textarea class="chat-textarea" id="chatTextarea"
+                placeholder="Escribe cómo te sientes o haz una pregunta..." rows="1"
+                aria-label="Mensaje al asistente psicológico"></textarea>
+              <button class="chat-send-btn" id="sendBtn" aria-label="Enviar mensaje">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+            <p class="chat-disclaimer">
+              AnimaMind usa IA para apoyo emocional · No es un sustituto de atención profesional
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ====================================================
+         PÁGINA: TESTS PSICOLÓGICOS
+         ==================================================== -->
+      <section class="page tests-page" id="page-tests">
+
+        <!-- Header -->
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">📋 Tests Psicológicos</h2>
+            <p class="section-subtitle">Evaluaciones validadas científicamente para conocerte mejor</p>
+          </div>
+          <div class="search-wrapper" style="max-width:280px;">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="input-field search-input" id="testsSearch" placeholder="Buscar tests..."
+              aria-label="Buscar tests">
+          </div>
+        </div>
+
+        <!-- Stats rápidas -->
+        <div class="tests-stats-row" id="testsStats">
+          <div class="stat-card">
+            <span class="stat-card-icon">📋</span>
+            <div class="stat-card-info">
+              <span class="stat-card-value" id="totalTestsCount">73</span>
+              <span class="stat-card-label">Tests disponibles</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-icon">🗂️</span>
+            <div class="stat-card-info">
+              <span class="stat-card-value">9</span>
+              <span class="stat-card-label">Categorías</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-icon">✅</span>
+            <div class="stat-card-info">
+              <span class="stat-card-value">100%</span>
+              <span class="stat-card-label">Gratuitos</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-icon">⏱️</span>
+            <div class="stat-card-info">
+              <span class="stat-card-value">5-75</span>
+              <span class="stat-card-label">Min por test</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros de categoría -->
+        <div class="category-filters" id="categoryFilters">
+          <button class="category-filter-btn active" data-category="all">
+            🧠 Todos
+          </button>
+          <!-- Se generan dinámicamente -->
+        </div>
+
+        <!-- Grid de tests -->
+        <div class="tests-grid" id="testsGrid">
+          <!-- Se carga dinámicamente -->
+          <div style="grid-column:1/-1;" class="empty-state">
+            <div class="loading-spinner"></div>
+            <p>Cargando tests psicológicos...</p>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ====================================================
+         PÁGINA: PERFIL
+         ==================================================== -->
+      <section class="page" id="page-profile">
+        <div style="max-width:860px; margin:0 auto; width:100%;">
+
+          <h2 class="section-title" style="margin-bottom:var(--space-6);">👤 Mi Perfil Emocional</h2>
+
+          <!-- Stats de sesión -->
+          <div
+            style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:var(--space-4); margin-bottom:var(--space-8);">
+            <div class="stat-card">
+              <span class="stat-card-icon">💬</span>
+              <div class="stat-card-info">
+                <span class="stat-card-value" id="profileMsgCount">0</span>
+                <span class="stat-card-label">Mensajes enviados</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card-icon">🕐</span>
+              <div class="stat-card-info">
+                <span class="stat-card-value" id="profileSessionTime">0</span>
+                <span class="stat-card-label">Min en sesión</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card-icon">🎯</span>
+              <div class="stat-card-info">
+                <span class="stat-card-value" id="profileTopEmotion">—</span>
+                <span class="stat-card-label">Emoción frecuente</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historial emocional -->
+          <div class="glass-card" style="padding:var(--space-6); margin-bottom:var(--space-6);">
+            <h3 style="font-size:var(--font-size-lg); font-weight:700; margin-bottom:var(--space-4);">📊 Mapa Emocional
+              de Sesión</h3>
+            <div id="emotionHistory" style="display:flex; flex-direction:column; gap:var(--space-3);">
+              <p style="color:var(--text-muted); font-size:var(--font-size-sm);">Inicia una conversación para ver tu
+                mapa emocional.</p>
+            </div>
+          </div>
+
+          <!-- Historial de chat -->
+          <div class="glass-card" style="padding:var(--space-6); margin-bottom:var(--space-6);">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-4);">
+              <h3 style="font-size:var(--font-size-lg); font-weight:700;">💬 Historial de Conversación</h3>
+              <button class="btn btn-secondary" id="clearHistoryBtn"
+                style="font-size:var(--font-size-xs); padding:var(--space-2) var(--space-4);">
+                🗑️ Limpiar
+              </button>
+            </div>
+            <div id="chatHistoryProfile"
+              style="display:flex; flex-direction:column; gap:var(--space-3); max-height:400px; overflow-y:auto;">
+              <p style="color:var(--text-muted); font-size:var(--font-size-sm);">No hay mensajes en el historial.</p>
+            </div>
+          </div>
+
+          <!-- Recursos recomendados -->
+          <div class="glass-card" style="padding:var(--space-6);">
+            <h3 style="font-size:var(--font-size-lg); font-weight:700; margin-bottom:var(--space-4);">✨ Recursos
+              Recomendados</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:var(--space-3);">
+              <button class="btn btn-secondary" data-page="tests"
+                style="justify-content:flex-start; gap:var(--space-3);">
+                <span style="font-size:1.2rem;">📋</span>
+                <span>Test de Personalidad Big Five</span>
+              </button>
+              <button class="btn btn-secondary" data-page="tests"
+                style="justify-content:flex-start; gap:var(--space-3);">
+                <span style="font-size:1.2rem;">😰</span>
+                <span>Test de Ansiedad Generalizada</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JS -->
+  <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/profile.js"></script>
+
+</body>
+
+</html>
